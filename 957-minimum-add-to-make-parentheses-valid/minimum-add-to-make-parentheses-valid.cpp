@@ -1,22 +1,17 @@
 class Solution {
 public:
     int minAddToMakeValid(string s) {
-        stack<char> st;
-        int closing =0;
-        for(auto c : s){
-            if( c == ')'){
-                if(!st.empty()){
-                    st.pop();
-                }else{
-                    closing++;
-                }
-            }else{
-                st.push('(');
+        int opening =0;
+        int closing = 0;
+
+        for(auto c: s){
+            if(c == '(') opening++;
+            else{
+                if(opening) opening--;
+                else closing++;
             }
-            
         }
 
-        return st.size() + closing;
-        
+        return opening + closing;
     }
 };
