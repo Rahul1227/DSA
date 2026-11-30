@@ -15,7 +15,7 @@ private:
 
         for(int i=1; i<n1; i++){
             bool notSwapped = solve(s1.substr(0,i), s2.substr(0,i), mp) && 
-                                solve(s1.substr(i,n1-1), s2.substr(i,n1-i), mp);
+                                solve(s1.substr(i,n1-1), s2.substr(i,n1-1), mp);
             bool swapped = solve(s1.substr(i,n1-i), s2.substr(0, n1-i), mp) && solve(s1.substr(0,i), s2.substr(n1-i, i), mp);
 
             bool result = notSwapped || swapped;
